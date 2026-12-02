@@ -1,6 +1,7 @@
 {
   "fr": {
     "chart": "Widget intégrant Chart.js",
+    "detect-language": "Ouvre le wiki dans la langue du navigateur, quand un plugin de langue correspondant est installé",
     "dyntable": "Dynamic Table : tableaux HTML éditables, triables et paginés, construits à partir d'un filtre",
     "font-manager": "Un gestionnaire de polices web pour TiddlyWiki : déposez un fichier de police, il devient une feuille de style autonome",
     "hover-tilt": "Un widget $HoverTilt qui enveloppe le Web Component de hover-tilt, pour un effet 3D d'inclinaison et de reflet sur n'importe quel contenu",
