@@ -10,7 +10,7 @@ Drag the button of that page onto your wiki once; *Control Panel → Plugins →
 
 ## What this repository builds
 
-- `library/tiddlywiki.info`: the plugin library (`docs/library/`), every plugin listed in [tw-dev](https://github.com/nikorion/tw-dev)'s `plugins.json` except the internal `detect-language`, each taken from its repository's default branch.
+- `library/tiddlywiki.info`: the plugin library (`docs/library/`), every plugin listed in [tw-dev](https://github.com/nikorion/tw-dev)'s `plugins.json` except the internal `dev-lingo`, each taken from its repository's default branch.
 - `page/`: the landing page (`docs/index.html`, in the look of the demo wikis, English or French after the browser) and the subscription tiddler as a file (`docs/nikorion-plugin-library.json`). `build.cjs` reads the plugin names, versions and English descriptions from the library's own catalogue; other languages come from `page/descriptions.json`, written by hand (update it with each new plugin or changed description).
 - `.github/workflows/publish.yml`: builds both and publishes them to GitHub Pages on every push, every night, and on demand (Actions → Run workflow), so a new plugin version shows up within a day.
 
