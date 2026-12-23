@@ -1,6 +1,7 @@
 {
   "fr": {
     "chart": "Widget intégrant Chart.js",
+    "components": "Callouts, badges, fiches et exemples pour le contenu des notes ; chaque couleur a un seul sens",
     "detect-language": "Ouvre le wiki dans la langue du navigateur, quand un plugin de langue correspondant est installé",
     "dyntable": "Dynamic Table : tableaux HTML éditables, triables et paginés, construits à partir d'un filtre",
     "font-awesome": "Icônes de Font Awesome 7 Free, embarquées dans le wiki",
