@@ -18,7 +18,6 @@
     "pkm-theme": "Un thème basé sur Vanilla (dépendance, rien de copié) : réglages, feuilles de style et surcharges de shadow tiddlers",
     "plugin-info-tree": "Remplace l'onglet « contents » du panneau d'informations d'un plugin par une vue en arborescence",
     "scroll-layout": "Zones de défilement isolées : le fil des tiddlers, les onglets de la barre latérale et le contenu des onglets défilent chacun indépendamment",
-    "table": "Static Table : affiche un tableau HTML à partir d'un bloc CSV saisi dans le corps d'un tiddler",
     "tiny-bootstrap": "Classes CSS utilitaires et de composants de Bootstrap 5, extraites de Shiraz — se désactive d'elle-même si Shiraz est installé"
   }
 }
