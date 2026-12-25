@@ -7,7 +7,6 @@
     "editor": "Éditeur CodeMirror 6 : WikiText en couleurs, mode prose, complétion et vérifications pendant la saisie",
     "folio": "Le contenu d’abord. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Folio",
     "font-awesome": "Icônes de Font Awesome 7 Free, embarquées dans le wiki",
-    "font-manager": "Un gestionnaire de polices web pour TiddlyWiki : déposez un fichier de police, il devient une feuille de style autonome",
     "fonts": "Les polices des thèmes de nikorion, une seule fois pour tous : Noto Sans, Domitian, JetBrains Mono, Rochester",
     "highlight-languages": "Langages en plus pour le plugin Highlight : WikiText, PowerShell, batch, GLSL, AutoIt, LaTeX, nginx, Apache",
     "hover-tilt": "Un widget $HoverTilt qui enveloppe le Web Component de hover-tilt, pour un effet 3D d'inclinaison et de reflet sur n'importe quel contenu",
