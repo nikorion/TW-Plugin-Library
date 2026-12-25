@@ -16,7 +16,6 @@
     "palettes": "Palettes claires, sombres et automatiques des thèmes de nikorion. Contraste AAA avec le thème du même nom (Folio, Kern), mode compatibilité avec tout autre",
     "pkm": "Les champs d'un wiki de gestion des connaissances personnelles : leurs définitions, vocabulaires, icônes, libellés et traductions, une API de lecture, et leurs contrôles dans l'éditeur de tiddler et dans les colonnes de Dynamic Table",
     "plugin-info-tree": "Remplace l'onglet « contents » du panneau d'informations d'un plugin par une vue en arborescence",
-    "scroll-layout": "Zones de défilement isolées : le fil des tiddlers, les onglets de la barre latérale et le contenu des onglets défilent chacun indépendamment",
-    "tiny-bootstrap": "Classes CSS utilitaires et de composants de Bootstrap 5, extraites de Shiraz — se désactive d'elle-même si Shiraz est installé"
+    "scroll-layout": "Zones de défilement isolées : le fil des tiddlers, les onglets de la barre latérale et le contenu des onglets défilent chacun indépendamment"
   }
 }
