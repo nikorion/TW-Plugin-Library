@@ -18,9 +18,6 @@ const DOCS = path.join(ROOT, "docs");
 const SITE = "https://nikorion.github.io/TW-Plugin-Library/";
 const LIBRARY_URL = SITE + "library/index.html";
 
-// Former repositories without a demo of their own: their link goes to the repository
-const NO_DEMO = new Set(["TW-PKM-Theme", "TW-PKM-Palette"]);
-
 const repos = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 const catalogue = JSON.parse(fs.readFileSync(path.join(DOCS, "library/recipes/library/tiddlers.json"), "utf8"));
 
@@ -28,12 +25,9 @@ const catalogue = JSON.parse(fs.readFileSync(path.join(DOCS, "library/recipes/li
 // carries the English one). A missing entry falls back to English.
 const translations = JSON.parse(fs.readFileSync(path.join(__dirname, "descriptions.json"), "utf8"));
 
-// Short name of a plugin or theme in plugins.json. A theme whose folder is named <name>-theme
-// ($:/themes/nikorion/pkm, in pkm-theme) comes before a plugin of the same name.
+// Short name of a plugin or theme in plugins.json.
 function shortName(title) {
-  const theme = title.match(/^\$:\/themes\/nikorion\/(.+)$/);
-  if (theme) return repos[theme[1] + "-theme"] ? theme[1] + "-theme" : theme[1];
-  return title.replace("$:/plugins/nikorion/", "");
+  return title.replace(/^\$:\/(?:plugins|themes)\/nikorion\//, "");
 }
 
 const plugins = catalogue
@@ -48,7 +42,7 @@ const plugins = catalogue
       name: p.name || short,
       version: p.version || "",
       description,
-      demo: repos[short] ? (NO_DEMO.has(repos[short]) ? `https://github.com/nikorion/${repos[short]}` : `https://nikorion.github.io/${repos[short]}/`) : SITE,
+      demo: repos[short] ? `https://nikorion.github.io/${repos[short]}/` : SITE,
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
