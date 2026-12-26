@@ -157,8 +157,8 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 </section>
 
 <section class="tiddler" id="plugins">
-<h2><span data-lang="en">Themes, plugins and tools</span><span data-lang="fr">Thèmes, plugins et outils</span></h2>
-<div class="subtitle"><span data-lang="en">Each name opens its live demo, or its GitHub repository for the development tools.</span><span data-lang="fr">Chaque nom ouvre sa démo en ligne, ou son dépôt GitHub pour les outils de développement.</span></div>
+<h2><span data-lang="en">Themes and plugins</span><span data-lang="fr">Thèmes et plugins</span></h2>
+<div class="subtitle"><span data-lang="en">Each name opens its live demo.</span><span data-lang="fr">Chaque nom ouvre sa démo en ligne.</span></div>
 <table id="plugin-table">
 <thead><tr><th><span data-lang="en">Name</span><span data-lang="fr">Nom</span></th><th>Version</th><th>Description</th></tr></thead>
 </table>
@@ -170,7 +170,7 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 <div class="site-subtitle"><span data-lang="en">TiddlyWiki plugins</span><span data-lang="fr">Plugins TiddlyWiki</span></div>
 <nav>
 <a href="#install"><span data-lang="en">Install the library</span><span data-lang="fr">Installer la bibliothèque</span></a>
-<a href="#plugins"><span data-lang="en">Themes, plugins and tools</span><span data-lang="fr">Thèmes, plugins et outils</span></a>
+<a href="#plugins"><span data-lang="en">Themes and plugins</span><span data-lang="fr">Thèmes et plugins</span></a>
 <a href="https://github.com/nikorion/TW-Plugin-Library">GitHub</a>
 </nav>
 <div class="lang"><button type="button" data-set-lang="en">English</button> · <button type="button" data-set-lang="fr">Français</button></div>
@@ -257,7 +257,7 @@ var PLUGINS = {{PLUGINS}};
   }
 
   // The list, one table body per kind (rendered at build time from the
-  // library's own catalogue and page/dev-tools.json).
+  // library's own catalogue).
   var GROUPS = [
     {
       kind: "theme",
@@ -269,11 +269,6 @@ var PLUGINS = {{PLUGINS}};
       kind: "library",
       label: { en: "Plugins built on a third-party library", fr: "Plugins bâtis sur une bibliothèque tierce" },
       hint: { en: "embedded in the plugin", fr: "embarquée dans le plugin" },
-    },
-    {
-      kind: "dev",
-      label: { en: "Development tools", fr: "Outils de développement" },
-      hint: { en: "on GitHub, not in the library", fr: "sur GitHub, hors de la bibliothèque" },
     },
   ];
   var table = document.getElementById("plugin-table");
@@ -299,7 +294,7 @@ var PLUGINS = {{PLUGINS}};
       name.appendChild(a);
       var version = document.createElement("td");
       version.className = "version";
-      version.textContent = p.version || "—";
+      version.textContent = p.version;
       var description = document.createElement("td");
       translated(description, p.description);
       tr.append(name, version, description);
