@@ -5,6 +5,7 @@
     "detect-language": "Ouvre le wiki dans la langue du navigateur, quand un plugin de langue correspondant est installé",
     "dyntable": "Dynamic Table : tableaux HTML éditables, triables et paginés, construits à partir d'un filtre",
     "editor": "Éditeur CodeMirror 6 : WikiText en couleurs, mode prose, complétion et vérifications pendant la saisie",
+    "external-files": "Sur un wiki Node.js, écrit les fichiers binaires glissés ou importés dans le dossier files/ et ne garde qu’un petit tiddler qui pointe vers eux ; commandes pour sortir ou remettre les fichiers existants, et pour exporter un fichier HTML autonome",
     "folio": "Le contenu d’abord. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Folio",
     "font-awesome": "Icônes de Font Awesome 7 Free, embarquées dans le wiki",
     "fonts": "Les polices des thèmes de nikorion, une seule fois pour tous : Noto Sans, Domitian, JetBrains Mono, Rochester",
