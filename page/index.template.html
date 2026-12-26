@@ -117,6 +117,19 @@ tr.group th { background: none; border-left: 0; border-right: 0; color: var(--ti
 tr.group .hint { font-weight: 400; margin-left: 8px; }
 td.version { white-space: nowrap; color: var(--muted); }
 td:first-child { white-space: nowrap; }
+/* Phones: three columns do not fit. Each row becomes a small entry, name and
+   version on one line, description below at full width. The ARIA roles set on
+   the table keep it a table for screen readers despite the display change. */
+@media (max-width: 640px) {
+  .tiddler { padding: 20px 18px 28px; }
+  table, thead, tbody { display: block; }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--table-border); }
+  tbody td, tr.group th { border: 0; padding: 0; }
+  td:first-child { white-space: normal; }
+  tbody td:last-child, tr.group th { grid-column: 1 / -1; min-width: 0; }
+  tr.group { padding: 20px 0 6px; }
+}
 .note { background: var(--info-background); border-left: 4px solid var(--very-muted); padding: 8px 14px; margin-top: 16px; }
 [data-lang] { display: none; }
 html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: revert; }
@@ -159,8 +172,8 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 <section class="tiddler" id="plugins">
 <h2><span data-lang="en">Themes and plugins</span><span data-lang="fr">Thèmes et plugins</span></h2>
 <div class="subtitle"><span data-lang="en">Each name opens its live demo.</span><span data-lang="fr">Chaque nom ouvre sa démo en ligne.</span></div>
-<table id="plugin-table">
-<thead><tr><th><span data-lang="en">Name</span><span data-lang="fr">Nom</span></th><th>Version</th><th>Description</th></tr></thead>
+<table id="plugin-table" role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader"><span data-lang="en">Name</span><span data-lang="fr">Nom</span></th><th role="columnheader">Version</th><th role="columnheader">Description</th></tr></thead>
 </table>
 </section>
 
@@ -276,11 +289,14 @@ var PLUGINS = {{PLUGINS}};
     var entries = PLUGINS.filter(function (p) { return p.kind === group.kind; });
     if (!entries.length) return;
     var body = document.createElement("tbody");
+    body.setAttribute("role", "rowgroup");
     var heading = document.createElement("tr");
     heading.className = "group";
+    heading.setAttribute("role", "row");
     var th = document.createElement("th");
     th.colSpan = 3;
     th.scope = "rowgroup";
+    th.setAttribute("role", "rowheader");
     translated(th, group.label);
     if (group.hint) translated(th, group.hint, "hint");
     heading.appendChild(th);
@@ -297,6 +313,8 @@ var PLUGINS = {{PLUGINS}};
       version.textContent = p.version;
       var description = document.createElement("td");
       translated(description, p.description);
+      tr.setAttribute("role", "row");
+      [name, version, description].forEach(function (td) { td.setAttribute("role", "cell"); });
       tr.append(name, version, description);
       body.appendChild(tr);
     });

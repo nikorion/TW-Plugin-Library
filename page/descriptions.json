@@ -1,7 +1,7 @@
 {
   "fr": {
     "chart": "Widget intégrant Chart.js",
-    "components": "Callouts, badges, fiches et exemples pour le contenu des notes ; chaque couleur a un seul sens",
+    "components": "Callouts, badges, fiches, exemples, tableaux et blocs de code ; couleurs tirées de votre palette",
     "detect-language": "Ouvre le wiki dans la langue du navigateur, quand un plugin de langue correspondant est installé",
     "dyntable": "Dynamic Table : tableaux HTML éditables, triables et paginés, construits à partir d'un filtre",
     "editor": "Éditeur CodeMirror 6 : WikiText en couleurs, mode prose, complétion et vérifications pendant la saisie",
