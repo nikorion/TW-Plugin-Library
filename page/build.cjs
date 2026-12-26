@@ -8,7 +8,9 @@
 //
 // The plugin list comes from the library's own catalogue
 // (docs/library/recipes/library/tiddlers.json: names, versions, descriptions),
-// the demo links from tw-dev's plugins.json (short name → repository).
+// the demo links from tw-dev's plugins.json (short name → repository). The
+// page groups them by kind: themes, plugins, then the development tools of
+// page/dev-tools.json, which are shown there but are not in the library.
 
 const fs = require("fs");
 const path = require("path");
@@ -39,13 +41,25 @@ const plugins = catalogue
       else process.stderr.write(`warning: no ${lang} description for ${short} (English shown)\n`);
     }
     return {
+      kind: p["plugin-type"] === "theme" ? "theme" : "plugin",
       name: p.name || short,
       version: p.version || "",
       description,
-      demo: repos[short] ? `https://nikorion.github.io/${repos[short]}/` : SITE,
+      url: repos[short] ? `https://nikorion.github.io/${repos[short]}/` : SITE,
     };
   })
   .sort((a, b) => a.name.localeCompare(b.name));
+
+// Development tools: written by hand; "info" is the plugin.info, in tw-dev, that
+// gives the version (none for a tool that is not a plugin).
+const TW_DEV = path.dirname(path.resolve(process.argv[2]));
+const devTools = JSON.parse(fs.readFileSync(path.join(__dirname, "dev-tools.json"), "utf8")).map((tool) => ({
+  kind: "dev",
+  name: tool.name,
+  version: tool.info ? JSON.parse(fs.readFileSync(path.join(TW_DEV, tool.info), "utf8")).version : "",
+  description: tool.description,
+  url: tool.url,
+}));
 
 // The tiddler that subscribes a wiki to the library (same shape as the core's
 // $:/config/OfficialPluginLibrary).
@@ -63,10 +77,10 @@ const inline = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 const html = fs
   .readFileSync(path.join(__dirname, "index.template.html"), "utf8")
   .replaceAll("{{LIBRARY_TIDDLER}}", inline(libraryTiddler))
-  .replaceAll("{{PLUGINS}}", inline(plugins))
+  .replaceAll("{{PLUGINS}}", inline([...plugins, ...devTools]))
   .replaceAll("{{LIBRARY_URL}}", LIBRARY_URL)
   .replaceAll("{{BUILT}}", new Date().toISOString().slice(0, 10));
 
 fs.writeFileSync(path.join(DOCS, "index.html"), html);
 fs.writeFileSync(path.join(DOCS, "nikorion-plugin-library.json"), JSON.stringify([libraryTiddler], null, 2) + "\n");
-process.stdout.write(`landing page: ${plugins.length} plugins\n`);
+process.stdout.write(`landing page: ${plugins.length} plugins and themes, ${devTools.length} dev tools\n`);

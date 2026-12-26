@@ -113,6 +113,8 @@ ol { padding-left: 1.4em; }
 table { border-collapse: collapse; width: 100%; margin-top: 8px; }
 th, td { border: 1px solid var(--table-border); padding: 4px 8px; vertical-align: top; text-align: left; }
 th { background: var(--table-header); }
+tr.group th { background: none; border-left: 0; border-right: 0; color: var(--title); font-size: 1.1em; padding: 20px 0 6px; }
+tr.group .hint { font-weight: 400; margin-left: 8px; }
 td.version { white-space: nowrap; color: var(--muted); }
 td:first-child { white-space: nowrap; }
 .note { background: var(--info-background); border-left: 4px solid var(--very-muted); padding: 8px 14px; margin-top: 16px; }
@@ -139,12 +141,12 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 <h3 data-lang="fr">Ensuite</h3>
 <ol data-lang="en">
 <li>Open <em>Control Panel → Plugins → Get more plugins → Open plugin library</em>.</li>
-<li>A <strong>nikorion</strong> tab lists every plugin below: install the ones you want, then save and reload your wiki.</li>
+<li>A <strong>nikorion</strong> tab lists every theme and plugin below: install the ones you want, then save and reload your wiki.</li>
 <li>Whenever a new version is published, that same screen offers it as an update.</li>
 </ol>
 <ol data-lang="fr">
 <li>Ouvrez <em>Panneau de configuration → Plugins → Obtenir d'autres plugins → Ouvrir la bibliothèque de plugins</em>.</li>
-<li>Un onglet <strong>nikorion</strong> liste tous les plugins ci-dessous : installez ceux que vous voulez, puis enregistrez et rechargez votre wiki.</li>
+<li>Un onglet <strong>nikorion</strong> liste tous les thèmes et plugins ci-dessous : installez ceux que vous voulez, puis enregistrez et rechargez votre wiki.</li>
 <li>À chaque nouvelle version publiée, ce même écran la propose en mise à jour.</li>
 </ol>
 
@@ -155,11 +157,10 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 </section>
 
 <section class="tiddler" id="plugins">
-<h2><span data-lang="en">Plugins</span><span data-lang="fr">Plugins</span></h2>
-<div class="subtitle"><span data-lang="en">Each name opens the plugin's live demo.</span><span data-lang="fr">Chaque nom ouvre la démo en ligne du plugin.</span></div>
-<table>
-<thead><tr><th>Plugin</th><th>Version</th><th>Description</th></tr></thead>
-<tbody id="plugin-rows"></tbody>
+<h2><span data-lang="en">Themes, plugins and tools</span><span data-lang="fr">Thèmes, plugins et outils</span></h2>
+<div class="subtitle"><span data-lang="en">Each name opens its live demo, or its GitHub repository for the development tools.</span><span data-lang="fr">Chaque nom ouvre sa démo en ligne, ou son dépôt GitHub pour les outils de développement.</span></div>
+<table id="plugin-table">
+<thead><tr><th><span data-lang="en">Name</span><span data-lang="fr">Nom</span></th><th>Version</th><th>Description</th></tr></thead>
 </table>
 </section>
 
@@ -169,7 +170,7 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 <div class="site-subtitle"><span data-lang="en">TiddlyWiki plugins</span><span data-lang="fr">Plugins TiddlyWiki</span></div>
 <nav>
 <a href="#install"><span data-lang="en">Install the library</span><span data-lang="fr">Installer la bibliothèque</span></a>
-<a href="#plugins">Plugins</a>
+<a href="#plugins"><span data-lang="en">Themes, plugins and tools</span><span data-lang="fr">Thèmes, plugins et outils</span></a>
 <a href="https://github.com/nikorion/TW-Plugin-Library">GitHub</a>
 </nav>
 <div class="lang"><button type="button" data-set-lang="en">English</button> · <button type="button" data-set-lang="fr">Français</button></div>
@@ -243,29 +244,59 @@ var PLUGINS = {{PLUGINS}};
     slot.classList.remove("rebuilding");
   });
 
-  // Plugin list (rendered from the library's own catalogue at build time).
-  var rows = document.getElementById("plugin-rows");
-  PLUGINS.forEach(function (p) {
-    var tr = document.createElement("tr");
-    var name = document.createElement("td");
-    var a = document.createElement("a");
-    a.href = p.demo;
-    a.textContent = p.name;
-    name.appendChild(a);
-    var version = document.createElement("td");
-    version.className = "version";
-    version.textContent = p.version;
-    var description = document.createElement("td");
-    // One span per page language (hidden by CSS unless it is the current one),
-    // English when a translation is missing.
+  // One span per page language (hidden by CSS unless it is the current one),
+  // English when a translation is missing.
+  function translated(parent, text, className) {
     ["en", "fr"].forEach(function (lang) {
       var span = document.createElement("span");
       span.setAttribute("data-lang", lang);
-      span.textContent = p.description[lang] || p.description.en;
-      description.appendChild(span);
+      if (className) span.className = className;
+      span.textContent = text[lang] || text.en;
+      parent.appendChild(span);
     });
-    tr.append(name, version, description);
-    rows.appendChild(tr);
+  }
+
+  // The list, one table body per kind (rendered at build time from the
+  // library's own catalogue and page/dev-tools.json).
+  var GROUPS = [
+    { kind: "theme", label: { en: "Themes", fr: "Thèmes" } },
+    { kind: "plugin", label: { en: "Plugins", fr: "Plugins" } },
+    {
+      kind: "dev",
+      label: { en: "Development tools", fr: "Outils de développement" },
+      hint: { en: "on GitHub, not in the library", fr: "sur GitHub, hors de la bibliothèque" },
+    },
+  ];
+  var table = document.getElementById("plugin-table");
+  GROUPS.forEach(function (group) {
+    var entries = PLUGINS.filter(function (p) { return p.kind === group.kind; });
+    if (!entries.length) return;
+    var body = document.createElement("tbody");
+    var heading = document.createElement("tr");
+    heading.className = "group";
+    var th = document.createElement("th");
+    th.colSpan = 3;
+    th.scope = "rowgroup";
+    translated(th, group.label);
+    if (group.hint) translated(th, group.hint, "hint");
+    heading.appendChild(th);
+    body.appendChild(heading);
+    entries.forEach(function (p) {
+      var tr = document.createElement("tr");
+      var name = document.createElement("td");
+      var a = document.createElement("a");
+      a.href = p.url;
+      a.textContent = p.name;
+      name.appendChild(a);
+      var version = document.createElement("td");
+      version.className = "version";
+      version.textContent = p.version || "—";
+      var description = document.createElement("td");
+      translated(description, p.description);
+      tr.append(name, version, description);
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
   });
 })();
 </script>
