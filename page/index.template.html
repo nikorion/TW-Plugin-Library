@@ -259,8 +259,17 @@ var PLUGINS = {{PLUGINS}};
   // The list, one table body per kind (rendered at build time from the
   // library's own catalogue and page/dev-tools.json).
   var GROUPS = [
-    { kind: "theme", label: { en: "Themes", fr: "Thèmes" } },
+    {
+      kind: "theme",
+      label: { en: "Themes", fr: "Thèmes" },
+      hint: { en: "and the plugins that go with them", fr: "et les plugins qui les accompagnent" },
+    },
     { kind: "plugin", label: { en: "Plugins", fr: "Plugins" } },
+    {
+      kind: "library",
+      label: { en: "Plugins built on a third-party library", fr: "Plugins bâtis sur une bibliothèque tierce" },
+      hint: { en: "embedded in the plugin", fr: "embarquée dans le plugin" },
+    },
     {
       kind: "dev",
       label: { en: "Development tools", fr: "Outils de développement" },

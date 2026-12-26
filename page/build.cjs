@@ -9,7 +9,7 @@
 // The plugin list comes from the library's own catalogue
 // (docs/library/recipes/library/tiddlers.json: names, versions, descriptions),
 // the demo links from tw-dev's plugins.json (short name → repository). The
-// page groups them by kind: themes, plugins, then the development tools of
+// page groups them by kind (see kindOf), then adds the development tools of
 // page/dev-tools.json, which are shown there but are not in the library.
 
 const fs = require("fs");
@@ -32,6 +32,17 @@ function shortName(title) {
   return title.replace(/^\$:\/(?:plugins|themes)\/nikorion\//, "");
 }
 
+// Plugins that embed a third-party library and exist to bring it to TiddlyWiki,
+// however much code of their own comes with it. To complete by hand.
+const LIBRARY_BASED = ["chart", "editor", "font-awesome", "highlight-languages", "hover-tilt", "math"];
+
+// Group of an entry on the page: the themes, then the plugins made with them
+// (repository TW-Themes: fonts, palettes, layout), share the first one.
+function kindOf(p, short) {
+  if (p["plugin-type"] === "theme" || repos[short] === "TW-Themes") return "theme";
+  return LIBRARY_BASED.includes(short) ? "library" : "plugin";
+}
+
 const plugins = catalogue
   .map((p) => {
     const short = shortName(p.title);
@@ -41,14 +52,15 @@ const plugins = catalogue
       else process.stderr.write(`warning: no ${lang} description for ${short} (English shown)\n`);
     }
     return {
-      kind: p["plugin-type"] === "theme" ? "theme" : "plugin",
+      kind: kindOf(p, short),
+      isTheme: p["plugin-type"] === "theme",
       name: p.name || short,
       version: p.version || "",
       description,
       url: repos[short] ? `https://nikorion.github.io/${repos[short]}/` : SITE,
     };
   })
-  .sort((a, b) => a.name.localeCompare(b.name));
+  .sort((a, b) => b.isTheme - a.isTheme || a.name.localeCompare(b.name));
 
 // Development tools: written by hand; "info" is the plugin.info, in tw-dev, that
 // gives the version (none for a tool that is not a plugin).
