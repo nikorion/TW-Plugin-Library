@@ -1,5 +1,6 @@
 {
   "fr": {
+    "bristol": "Vanilla, simple et facile à lire : tiddlers blancs sans relief, mode sombre, accessible et compact. Base de Folio et de Kern. S’ouvre sur les palettes Bristol",
     "chart": "Widget intégrant Chart.js",
     "components": "Callouts, badges, fiches, exemples, tableaux et blocs de code ; couleurs tirées de votre palette",
     "detect-language": "Ouvre le wiki dans la langue du navigateur, quand un plugin de langue correspondant est installé",
@@ -14,7 +15,7 @@
     "kern": "Le contenu d’abord. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Kern",
     "layout": "Zones de défilement isolées : le fil des tiddlers, les onglets de la barre latérale et le contenu des onglets défilent chacun indépendamment",
     "math": "Widget intégrant Math.js",
-    "palettes": "Palettes claires, sombres et automatiques des thèmes de nikorion. Contraste AAA avec le thème du même nom (Folio, Kern), mode compatibilité avec tout autre",
+    "palettes": "Palettes claires, sombres et automatiques des thèmes de nikorion. Contraste AAA avec le thème du même nom (Bristol, Folio, Kern), mode compatibilité avec tout autre",
     "pkm": "Les champs d'un wiki de gestion des connaissances personnelles : leurs définitions, vocabulaires, icônes, libellés et traductions, une API de lecture, et leurs contrôles dans l'éditeur de tiddler et dans les colonnes de Dynamic Table"
   }
 }
