@@ -174,7 +174,7 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 
 <section class="tiddler" id="install">
 <h2><span data-lang="en">Install the nikorion plugin library</span><span data-lang="fr">Installer la bibliothèque de plugins nikorion</span></h2>
-<div class="subtitle">nikorion · <span data-lang="en">updated</span><span data-lang="fr">mise à jour</span> {{BUILT}}</div>
+<div class="subtitle">nikorion · <span data-lang="en">updated</span><span data-lang="fr">mise à jour</span> <time id="built" datetime="{{BUILT}}">{{BUILT_TEXT}}</time> · <span data-lang="en">next one planned at</span><span data-lang="fr">prochaine prévue à</span> <time class="planned" datetime="{{PLANNED}}Z">{{PLANNED}} UTC</time></div>
 
 <p data-lang="en">One step, once per wiki: drag this button onto your TiddlyWiki and confirm the import.</p>
 <p data-lang="fr">Une seule étape, une fois par wiki : glissez ce bouton sur votre TiddlyWiki et confirmez l'import.</p>
@@ -188,12 +188,12 @@ html[lang="en"] [data-lang="en"], html[lang="fr"] [data-lang="fr"] { display: re
 <ol data-lang="en">
 <li>Open <em>Control Panel → Plugins → Get more plugins → Open plugin library</em>.</li>
 <li>A <strong>nikorion</strong> tab lists every theme and plugin below: install the ones you want, then save and reload your wiki.</li>
-<li>Whenever a new version is published, that same screen offers it as an update.</li>
+<li>Whenever a new version is published, that same screen offers it as an update. The library is updated once a day, planned at <time class="planned" datetime="{{PLANNED}}Z">{{PLANNED}} UTC</time><span class="local" hidden> (your time zone)</span>; GitHub often starts it several hours later.</li>
 </ol>
 <ol data-lang="fr">
 <li>Ouvrez <em>Panneau de configuration → Plugins → Obtenir d'autres plugins → Ouvrir la bibliothèque de plugins</em>.</li>
 <li>Un onglet <strong>nikorion</strong> liste tous les thèmes et plugins ci-dessous : installez ceux que vous voulez, puis enregistrez et rechargez votre wiki.</li>
-<li>À chaque nouvelle version publiée, ce même écran la propose en mise à jour.</li>
+<li>À chaque nouvelle version publiée, ce même écran la propose en mise à jour. La bibliothèque est mise à jour une fois par jour, à <time class="planned" datetime="{{PLANNED}}Z">{{PLANNED}} UTC</time> en principe<span class="local" hidden> (dans votre fuseau horaire)</span> ; GitHub la lance souvent plusieurs heures plus tard.</li>
 </ol>
 
 <div class="note">
@@ -258,6 +258,17 @@ var PLUGINS = {{PLUGINS}};
       try { localStorage.setItem("nikorion-lang", lang); } catch (e) {}
     });
   });
+
+  // Hours of the updates in the visitor's time zone (written in UTC in the page, for a browser without scripts)
+  function two(n) { return String(n).padStart(2, "0"); }
+  function clock(d) { return two(d.getHours()) + ":" + two(d.getMinutes()); }
+  var built = document.getElementById("built");
+  var last = new Date(built.dateTime);
+  built.textContent = last.getFullYear() + "-" + two(last.getMonth() + 1) + "-" + two(last.getDate()) + " " + clock(last);
+  document.querySelectorAll(".planned").forEach(function (planned) {
+    planned.textContent = clock(new Date(new Date().toISOString().slice(0, 11) + planned.dateTime));
+  });
+  document.querySelectorAll(".local").forEach(function (e) { e.hidden = false; });
 
   // Drag button: same data TiddlyWiki itself puts on a dragged tiddler link
   // (core/modules/utils/dom/dragndrop.js), so any TiddlyWiki imports it.

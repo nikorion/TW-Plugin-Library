@@ -109,6 +109,13 @@ const libraryTiddler = {
   text: "TiddlyWiki plugins by nikorion: " + SITE,
 };
 
+// Hour of the daily update, in UTC: the one of the workflow, its only source.
+const workflow = fs.readFileSync(path.join(ROOT, ".github/workflows/publish.yml"), "utf8");
+const cron = workflow.match(/cron: "(\d+) (\d+) \* \* \*"/);
+if (!cron) throw new Error("publish.yml: no daily schedule found");
+const planned = cron[2].padStart(2, "0") + ":" + cron[1].padStart(2, "0");
+const built = new Date().toISOString();
+
 // JSON safe inside a <script> element.
 const inline = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
@@ -117,7 +124,9 @@ const html = fs
   .replaceAll("{{LIBRARY_TIDDLER}}", inline(libraryTiddler))
   .replaceAll("{{PLUGINS}}", inline(plugins))
   .replaceAll("{{LIBRARY_URL}}", LIBRARY_URL)
-  .replaceAll("{{BUILT}}", new Date().toISOString().slice(0, 10));
+  .replaceAll("{{BUILT}}", built)
+  .replaceAll("{{BUILT_TEXT}}", built.slice(0, 16).replace("T", " ") + " UTC")
+  .replaceAll("{{PLANNED}}", planned);
 
 fs.writeFileSync(path.join(DOCS, "index.html"), html);
 fs.writeFileSync(path.join(DOCS, "nikorion-plugin-library.json"), JSON.stringify([libraryTiddler], null, 2) + "\n");
