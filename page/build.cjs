@@ -10,6 +10,10 @@
 // (docs/library/recipes/library/tiddlers.json: names, versions, descriptions),
 // the demo links from tw-dev's plugins.json (short name → repository). The
 // page groups them by kind (see kindOf).
+//
+// The form of the page puts the ticked plugins in one file. It reads them from
+// the files of the library (docs/library/recipes/library/tiddlers/), so what it
+// gives always has the version and the size shown in the table.
 
 const fs = require("fs");
 const path = require("path");
@@ -35,6 +39,35 @@ function shortName(title) {
 // however much code of their own comes with it. To complete by hand.
 const LIBRARY_BASED = ["chart", "editor", "font-awesome", "highlight-languages", "hover-tilt", "math"];
 
+// What a visitor must know before ticking a plugin. To complete by hand.
+const NOTES = {
+  "external-files": {
+    en: "Only useful in a wiki served by Node.js.",
+    fr: "Utile seulement dans un wiki servi par Node.js.",
+  },
+  "highlight-languages": {
+    en: "Needs the official Highlight plugin, to install from the TiddlyWiki library.",
+    fr: "Demande le plugin officiel Highlight, à installer depuis la bibliothèque de TiddlyWiki.",
+  },
+  pkm: {
+    en: "Experimental, not ready for use.",
+    fr: "Expérimental, pas prêt à l’emploi.",
+  },
+};
+
+// The file of a plugin in the library: its address from the page, its weight.
+const FILES = "library/recipes/library/tiddlers/";
+function fileOf(title) {
+  const name = encodeURIComponent(title) + ".json";
+  return { file: FILES + encodeURIComponent(name), size: fs.statSync(path.join(DOCS, FILES, name)).size };
+}
+
+// Short names of the nikorion plugins this one relies on (field `dependents`).
+const titles = new Set(catalogue.map((p) => p.title));
+function needsOf(p) {
+  return (p.dependents || "").split(/\s+/).filter((title) => titles.has(title)).map(shortName);
+}
+
 // Group of an entry on the page: the themes, then the plugins made with them
 // (repository TW-Themes: fonts, palettes, layout), share the first one.
 function kindOf(p, short) {
@@ -51,11 +84,16 @@ const plugins = catalogue
       else process.stderr.write(`warning: no ${lang} description for ${short} (English shown)\n`);
     }
     return {
+      id: short,
       kind: kindOf(p, short),
       isTheme: p["plugin-type"] === "theme",
       name: p.name || short,
       version: p.version || "",
       description,
+      note: NOTES[short],
+      needs: needsOf(p),
+      core: (p["core-version"] || "").replace(/^>=/, ""),
+      ...fileOf(p.title),
       url: repos[short] ? `https://nikorion.github.io/${repos[short]}/` : SITE,
     };
   })
