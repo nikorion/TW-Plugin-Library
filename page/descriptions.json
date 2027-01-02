@@ -6,6 +6,7 @@
     "dyntable": "Dynamic Table : tableaux HTML éditables, triables et paginés, construits à partir d'un filtre",
     "editor": "Éditeur CodeMirror 6 : WikiText en couleurs, mode prose, complétion et vérifications pendant la saisie",
     "external-files": "Sur un wiki Node.js, écrit les fichiers binaires glissés ou importés dans le dossier files/ et ne garde qu’un petit tiddler qui pointe vers eux ; commandes pour sortir ou remettre les fichiers existants, et pour exporter un fichier HTML autonome",
+    "flyleaf": "Léger et frais comme le printemps : la première page d’un livre neuf, tenue par une bande vert feuille. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Flyleaf",
     "folio": "Chaleureux comme l’automne, peint à la main : encre d’imprimerie en mode clair, gouache mate en mode sombre. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Folio",
     "font-awesome": "Icônes de Font Awesome 7 Free, embarquées dans le wiki",
     "gamut": "Lumineux et coloré comme l’été, net et familier : des couleurs vives et franches sur un fond uni. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Gamut",
