@@ -32,7 +32,7 @@ const translations = JSON.parse(fs.readFileSync(path.join(__dirname, "descriptio
 
 // Short name of a plugin or theme in plugins.json.
 function shortName(title) {
-  return title.replace(/^\$:\/(?:plugins|themes)\/nikorion\//, "");
+  return title.replace(/^\$:\/(?:plugins|themes)\/(?:nikorion|tiddlywiki)\//, "");
 }
 
 // Plugins that embed a third-party library and exist to bring it to TiddlyWiki,
@@ -52,6 +52,16 @@ const NOTES = {
   pkm: {
     en: "Experimental, not ready for use.",
     fr: "Expérimental, pas prêt à l’emploi.",
+  },
+};
+
+// Plugins by someone else, offered as an unmodified copy: their own pages and sources.
+const THIRD_PARTY = {
+  "lucide-core": {
+    author: "pmario",
+    demo: "https://pmario.github.io/lucide-tiddlywiki-plugin/",
+    source: "https://github.com/pmario/lucide-tiddlywiki-plugin",
+    description: "Replaces the icons of TiddlyWiki with those of Lucide",
   },
 };
 
@@ -78,7 +88,8 @@ function kindOf(p, short) {
 const plugins = catalogue
   .map((p) => {
     const short = shortName(p.title);
-    const description = { en: p.description || "" };
+    const other = THIRD_PARTY[short];
+    const description = { en: (other && other.description) || p.description || "" };
     for (const lang of Object.keys(translations)) {
       if (translations[lang][short]) description[lang] = translations[lang][short];
       else process.stderr.write(`warning: no ${lang} description for ${short} (English shown)\n`);
@@ -91,10 +102,11 @@ const plugins = catalogue
       version: p.version || "",
       description,
       note: NOTES[short],
+      by: other && { author: other.author, source: other.source },
       needs: needsOf(p),
       core: (p["core-version"] || "").replace(/^>=/, ""),
       ...fileOf(p.title),
-      url: repos[short] ? `https://nikorion.github.io/${repos[short]}/` : SITE,
+      url: other ? other.demo : repos[short] ? `https://nikorion.github.io/${repos[short]}/` : SITE,
     };
   })
   .sort((a, b) => b.isTheme - a.isTheme || a.name.localeCompare(b.name));
