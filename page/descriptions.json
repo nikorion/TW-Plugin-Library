@@ -1,5 +1,6 @@
 {
   "fr": {
+    "bristol": "Vanilla, simple et facile à lire : tiddlers blancs sans relief, mode sombre, accessible et compact. S’ouvre sur les palettes Bristol",
     "chart": "Widget intégrant Chart.js",
     "components": "Callouts, badges, fiches, exemples, tableaux et blocs de code ; couleurs tirées de votre palette",
     "detect-language": "Ouvre le wiki dans la langue du navigateur, quand un plugin de langue correspondant est installé",
