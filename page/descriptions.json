@@ -3,7 +3,6 @@
     "bristol": "Vanilla, simple et facile à lire : tiddlers blancs sans relief, mode sombre, accessible et compact. S’ouvre sur les palettes Bristol",
     "chart": "Widget intégrant Chart.js",
     "components": "Callouts, badges, fiches, exemples, tableaux et blocs de code ; couleurs tirées de votre palette",
-    "detect-language": "Ouvre le wiki dans la langue du navigateur, quand un plugin de langue correspondant est installé",
     "dyntable": "Dynamic Table : tableaux HTML éditables, triables et paginés, construits à partir d'un filtre",
     "editor": "Éditeur CodeMirror 6 : WikiText en couleurs, mode prose, complétion et vérifications pendant la saisie",
     "external-files": "Sur un wiki Node.js, écrit les fichiers binaires glissés ou importés dans le dossier files/ et ne garde qu’un petit tiddler qui pointe vers eux ; commandes pour sortir ou remettre les fichiers existants, et pour exporter un fichier HTML autonome",
