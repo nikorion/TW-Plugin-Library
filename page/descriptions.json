@@ -1,22 +1,22 @@
 {
   "fr": {
-    "bristol": "Vanilla, simple et facile à lire : tiddlers blancs sans relief, mode sombre, accessible et compact. S’ouvre sur les palettes Bristol",
+    "bristol": "Vanilla, en plus lisible",
     "chart": "Widget intégrant Chart.js",
     "components": "Callouts, badges, fiches, exemples, tableaux et blocs de code ; couleurs tirées de votre palette",
     "dyntable": "Dynamic Table : tableaux HTML éditables, triables et paginés, construits à partir d'un filtre",
     "editor": "Éditeur CodeMirror 6 : WikiText en couleurs, mode prose, complétion et vérifications pendant la saisie",
     "external-files": "Sur un wiki Node.js, écrit les fichiers binaires glissés ou importés dans le dossier files/ et ne garde qu’un petit tiddler qui pointe vers eux ; commandes pour sortir ou remettre les fichiers existants, et pour exporter un fichier HTML autonome",
-    "flyleaf": "Léger et frais comme le printemps : la première page d’un livre neuf, tenue par une bande vert feuille. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Flyleaf",
-    "folio": "Chaleureux comme l’automne, peint à la main : encre d’imprimerie en mode clair, gouache mate en mode sombre. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Folio",
+    "flyleaf": "Printemps : livre neuf, vert feuille",
+    "folio": "Automne : encre et gouache",
     "font-awesome": "Icônes de Font Awesome 7 Free, embarquées dans le wiki",
-    "gamut": "Lumineux et coloré comme l’été, net et familier : des couleurs vives et franches sur un fond uni. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Gamut",
+    "gamut": "Été : net et coloré",
     "highlight-languages": "Langages en plus pour le plugin Highlight : WikiText, filtres TiddlyWiki, PowerShell, batch, GLSL, AutoIt, LaTeX, nginx, Apache",
     "hover-tilt": "Un widget $HoverTilt qui enveloppe le Web Component de hover-tilt, pour un effet 3D d'inclinaison et de reflet sur n'importe quel contenu",
-    "kern": "Frais et net comme l’hiver, moderne : des bleus de glace et des reflets. Compromis entre accessibilité et densité, pensé pour un PKM. S’ouvre sur les palettes Kern",
+    "kern": "Hiver : bleus de glace et reflets",
     "layout": "Zones de défilement isolées : le fil des tiddlers, les onglets de la barre latérale et le contenu des onglets défilent chacun indépendamment",
     "lucide-core": "Remplace les icônes de TiddlyWiki par celles de Lucide",
     "math": "Widget intégrant Math.js",
     "pkm": "Les champs d'un wiki de gestion des connaissances personnelles : leurs définitions, vocabulaires, icônes, libellés et traductions, une API de lecture, et leurs contrôles dans l'éditeur de tiddler et dans les colonnes de Dynamic Table",
-    "theme-base": "Un TiddlyWiki plus lisible et plus accessible, avec n’importe quel thème : commandes plus grandes, lignes de 90 caractères, aperçu coupé comme la note, options. Avec les palettes et les polices des thèmes de nikorion, qui reposent dessus"
+    "theme-base": "Socle commun, palettes et polices des thèmes de nikorion"
   }
 }
